@@ -2,6 +2,7 @@
 using System.Collections.Generic;
 using System.Globalization;
 using System.Linq;
+using System.Net.Mail;
 using System.Text;
 using System.Text.RegularExpressions;
 using System.Threading.Tasks;
@@ -13,16 +14,29 @@ namespace Jarmukolcsonzo.WPF.Validators
 	{
 		public override ValidationResult Validate(object value, CultureInfo cultureInfo)
 		{
-			string? email = value.ToString();
-			if (!string.IsNullOrWhiteSpace(email))
-			{
-				string pattern = @"^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}$";
-				if (Regex.IsMatch(email, pattern))
-				{
-					return ValidationResult.ValidResult;
-				}
-			}
-			return new ValidationResult(false, "Nem megfelelő az E-mail cím formátuma.");
-		}
+            string? valueText = value.ToString();
+            if (!string.IsNullOrWhiteSpace(valueText))
+            {
+                bool validEmail = IsValidEmail(valueText);
+
+                return validEmail
+                    ? ValidationResult.ValidResult
+                    : new ValidationResult(false, "Nem valid e-mail formátum. pl. pelda@pelda.hu");
+            }
+            return new ValidationResult(false, "Kötelező mező.");
+        }
+
+        public static bool IsValidEmail(string email)
+        {
+            try
+            {
+                MailAddress mail = new MailAddress(email);
+                return true;
+            }
+            catch (Exception e)
+            {
+                return false;
+            }
+        }
 	}
 }

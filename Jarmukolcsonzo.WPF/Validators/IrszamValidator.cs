@@ -13,16 +13,18 @@ namespace Jarmukolcsonzo.WPF.Validators
 	{
 		public override ValidationResult Validate(object value, CultureInfo cultureInfo)
 		{
-			string? irszam = value.ToString();
-			if (!string.IsNullOrWhiteSpace(irszam))
-			{
-				string pattern = @"^\d{4}$";
-				if (Regex.IsMatch(irszam, pattern))
-				{
-					return ValidationResult.ValidResult;
-				}
-			}
-			return new ValidationResult(false, "Nem megfelelő az irányítószám formátuma.");
-		}
+            string? valueText = value.ToString();
+            if (!string.IsNullOrWhiteSpace(valueText))
+            {
+                bool isSzam = int.TryParse(valueText, out int irSzam);
+
+                if (!isSzam || irSzam > 9999 || irSzam < 1000)
+                {
+                    return new ValidationResult(false, "Érvénytelen  formátum, az irányítószám egy négyjetyű szám.");
+                }
+                return ValidationResult.ValidResult;
+            }
+            return new ValidationResult(false, "Kötelező mező.");
+        }
 	}
 }

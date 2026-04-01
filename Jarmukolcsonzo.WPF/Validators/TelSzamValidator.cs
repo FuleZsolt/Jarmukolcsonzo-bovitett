@@ -13,16 +13,22 @@ namespace Jarmukolcsonzo.WPF.Validators
 	{
 		public override ValidationResult Validate(object value, CultureInfo cultureInfo)
 		{
-			string? telefonszam = value.ToString();
-			if (!string.IsNullOrWhiteSpace(telefonszam))
-			{
-				string pattern = @"^(\+36|06)(20|30|70)\d{7}$";
-				if (Regex.IsMatch(telefonszam, pattern))
-				{
-					return ValidationResult.ValidResult;
-				}
-			}
-			return new ValidationResult(false, "Nem megfelelő a rendszám formátuma.");
-		}
+            string? valueText = value.ToString(); if (!string.IsNullOrWhiteSpace(valueText))
+            {
+                //kezdődhet + jellel
+                // csak számok lehetnek benne és kötőjel vagy / jel
+                var pattern = @"^\+?[0-9\-/]+$";
+                int digitCount = valueText.Count(char.IsDigit);
+
+                if (!Regex.IsMatch(valueText, pattern)
+                    || digitCount < 10
+                    || digitCount > 15)
+                {
+                    return new ValidationResult(false, "Érvénytelen telefonszám formátum.");
+                }
+                return ValidationResult.ValidResult;
+            }
+            return new ValidationResult(false, "Kötelező mező.");
+        }
 	}
 }

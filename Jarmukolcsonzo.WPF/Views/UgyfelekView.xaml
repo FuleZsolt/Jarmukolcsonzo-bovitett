@@ -143,7 +143,9 @@
                     <TextBox.Text>
                         <Binding Path="SelectedItem.pont" UpdateSourceTrigger="PropertyChanged"
                             ValidatesOnDataErrors="True">
-                            
+                            <Binding.ValidationRules>
+                                <validator:PontValidator/>
+                            </Binding.ValidationRules>
                         </Binding>
                     </TextBox.Text>
                 </TextBox>
@@ -183,11 +185,12 @@
             <DataGrid.Columns>
                 <DataGridTextColumn Header="Vezetéknév" Binding="{Binding vezeteknev}"/>
                 <DataGridTextColumn Header="Keresztnév" Binding="{Binding keresztnev}"/>
-                <DataGridTextColumn Header="Város" Binding="{Binding varos}"/>
                 <DataGridTextColumn Header="Irányítószám" Binding="{Binding iranyitoszam}"/>
+                <DataGridTextColumn Header="Város" Binding="{Binding varos}"/>
+                <DataGridTextColumn Header="Cím" Binding="{Binding cim}"/>
                 <DataGridTextColumn Header="Telefonszám" Binding="{Binding telefonszam}"/>
                 <DataGridTextColumn Header="E-mail" Binding="{Binding email}"/>
-                <DataGridTextColumn Header="Pont" Binding="{Binding pont}"/>
+                <DataGridTextColumn Header="Pont" Binding="{Binding pont}" />
             </DataGrid.Columns>
         </DataGrid>
 

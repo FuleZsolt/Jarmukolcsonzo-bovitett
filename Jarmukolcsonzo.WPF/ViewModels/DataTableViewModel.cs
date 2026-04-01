@@ -8,8 +8,16 @@ namespace Jarmukolcsonzo.WPF.ViewModels
         protected abstract Task LoadDataAsync();
 
         // Keresés
-        [ObservableProperty]
-        private string? searchKey;
+        private string? _searchKey;
+        public string? SearchKey
+        {
+            get { return _searchKey; }
+            set
+            {
+                _searchKey = value;
+                Page = 1; // Új keresési kulcsszó esetén, visszaugrik az első oldalra
+            }
+        }
 
         // Rendezés
         public bool Ascending { get; set; }
